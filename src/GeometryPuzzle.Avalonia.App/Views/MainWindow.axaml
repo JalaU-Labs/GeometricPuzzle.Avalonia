@@ -2,10 +2,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        xmlns:views="clr-namespace:GeometryPuzzle.Avalonia.App.Views"
-        x:Class="GeometryPuzzle.Avalonia.App.Views.MainWindow"
         xmlns:vm="clr-namespace:GeometryPuzzle.Avalonia.App.ViewModels"
+        mc:Ignorable="d"
+        x:Class="GeometryPuzzle.Avalonia.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        Width="800"
+        Height="600"
+        Title="{Binding Title}">
+
+    <Grid>
+        <TextBlock
+            Text="Geometric Puzzle"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            FontSize="24"/>
+    </Grid>
+
 </Window>
