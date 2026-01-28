@@ -5,6 +5,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         xmlns:views="clr-namespace:GeometryPuzzle.Avalonia.App.Views"
         x:Class="GeometryPuzzle.Avalonia.App.Views.MainWindow"
-        Title="GeometryPuzzle.Avalonia.App">
-    Welcome to Avalonia!
+        xmlns:vm="clr-namespace:GeometryPuzzle.Avalonia.App.ViewModels"
+        x:DataType="vm:MainWindowViewModel"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
 </Window>
