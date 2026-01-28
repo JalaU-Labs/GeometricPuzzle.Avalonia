@@ -7,50 +7,54 @@
         Title="{Binding Title}"
         Width="800"
         Height="600"
+        Focusable="True"
         KeyDown="OnKeyDown">
 
-    <Canvas Background="#1E1E1E">
+    <Grid>
+        <Canvas Background="#1E1E1E">
 
-        <!-- Containers -->
-        <ItemsControl ItemsSource="{Binding Containers}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <Canvas />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
+            <!-- CONTENEDORES -->
+            <ItemsControl ItemsSource="{Binding Containers}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="models:ShapeContainer">
-                    <Border Width="{Binding Width}"
-                            Height="{Binding Height}"
-                            BorderThickness="3"
-                            BorderBrush="White"
-                            Canvas.Left="{Binding X}"
-                            Canvas.Top="{Binding Y}" />
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShapeContainer">
+                        <Border Width="{Binding Width}"
+                                Height="{Binding Height}"
+                                Background="#222222"
+                                BorderThickness="3"
+                                BorderBrush="White"
+                                Canvas.Left="{Binding X}"
+                                Canvas.Top="{Binding Y}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
-        <!-- Puzzle Pieces -->
-        <ItemsControl ItemsSource="{Binding Pieces}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <Canvas />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
+            <!-- PIEZAS -->
+            <ItemsControl ItemsSource="{Binding Pieces}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="models:PuzzlePiece">
-                    <Ellipse Width="{Binding Size}"
-                             Height="{Binding Size}"
-                             Fill="{Binding Color}"
-                             Stroke="Yellow"
-                             StrokeThickness="{Binding IsSelected, Converter={StaticResource BoolToStrokeConverter}}"
-                             Canvas.Left="{Binding X}"
-                             Canvas.Top="{Binding Y}" />
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:PuzzlePiece">
+                        <Ellipse Width="{Binding Size}"
+                                 Height="{Binding Size}"
+                                 Fill="{Binding Color}"
+                                 Stroke="Yellow"
+                                 StrokeThickness="{Binding IsSelected, Converter={StaticResource BoolToStrokeConverter}}"
+                                 Canvas.Left="{Binding X}"
+                                 Canvas.Top="{Binding Y}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
-    </Canvas>
+        </Canvas>
+    </Grid>
 </Window>

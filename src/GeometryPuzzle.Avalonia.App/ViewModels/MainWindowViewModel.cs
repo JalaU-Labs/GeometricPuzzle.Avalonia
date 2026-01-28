@@ -14,9 +14,8 @@ public sealed class MainWindowViewModel : ViewModelBase
     private const double MoveStep = 10;
 
     public ObservableCollection<PuzzlePiece> Pieces { get; } = new();
-
-
     public ObservableCollection<ShapeContainer> Containers { get; } = new();
+
 
     public MainWindowViewModel()
     {
