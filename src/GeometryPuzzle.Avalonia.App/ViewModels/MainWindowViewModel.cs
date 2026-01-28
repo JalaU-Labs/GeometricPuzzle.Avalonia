@@ -9,14 +9,24 @@ namespace GeometryPuzzle.Avalonia.App.ViewModels;
 public sealed class MainWindowViewModel : ViewModelBase
 {
     public string Title => "Geometric Puzzle";
+    
+    private int selectedPieceIndex = 0;
+    private const double MoveStep = 10;
 
     public ObservableCollection<PuzzlePiece> Pieces { get; } = new();
+
+
     public ObservableCollection<ShapeContainer> Containers { get; } = new();
 
     public MainWindowViewModel()
     {
         InitializeContainers();
         InitializePieces();
+        if (Pieces.Count > 0)
+        {
+            Pieces[0].IsSelected = true;
+        }
+
     }
 
     private void InitializeContainers()
@@ -40,5 +50,28 @@ public sealed class MainWindowViewModel : ViewModelBase
                 Color = Brushes.CornflowerBlue
             });
         }
+    }
+    
+    public void SelectNextPiece()
+    {
+        if (Pieces.Count == 0)
+            return;
+
+        Pieces[selectedPieceIndex].IsSelected = false;
+
+        selectedPieceIndex = (selectedPieceIndex + 1) % Pieces.Count;
+
+        Pieces[selectedPieceIndex].IsSelected = true;
+    }
+    
+    public void MoveSelectedPiece(double deltaX, double deltaY)
+    {
+        var piece = Pieces[selectedPieceIndex];
+
+        if (piece.IsFixed)
+            return;
+
+        piece.X += deltaX;
+        piece.Y += deltaY;
     }
 }
