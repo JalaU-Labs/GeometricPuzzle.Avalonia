@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/GeometryPuzzle.Avalonia.App/GeometryPuzzle.Avalonia.App.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GeometryPuzzle.Avalonia.Tests/GeometryPuzzle.Avalonia.Tests.csproj" />
+  </Folder>
 </Solution>

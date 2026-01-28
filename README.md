@@ -35,12 +35,40 @@ The application follows the **MVVM (Model-View-ViewModel)** pattern to separate 
 - **Canvas for Rendering**: A `Canvas` control is used to allow free movement of pieces. While Avalonia supports data binding, drawing shapes manually in the code-behind (triggered by ViewModel events) was chosen to provide fine-grained control over the dynamic generation of shapes and their exact positioning.
 - **Event-Driven Updates**: The View subscribes to `PropertyChanged` events from the `PuzzlePiece` models. This ensures that any change in logic (ViewModel) immediately reflects in the UI without tight coupling.
 
-## How to Run
-1. Ensure you have the .NET SDK installed.
-2. Navigate to the project root.
-3. Run the following command:
+## Getting Started
+
+### Prerequisites
+- .NET 10.0 SDK or later
+
+### Cloning the Repository
+
+You can clone the repository from either GitLab or GitHub:
+
+**GitLab:**
+```bash
+git clone https://gitlab.com/jala-university1/cohort-5/ES.CSPR-231.GA.T1.26.M1/SD/labs/lab4/botina.alejandro.git
+```
+
+**GitHub:**
+```bash
+git clone https://github.com/JalaU-Labs/GeometricPuzzle.Avalonia.git
+```
+
+### Running the Application
+1. Navigate to the project root directory.
+2. Run the following command:
    ```bash
    dotnet run --project src/GeometryPuzzle.Avalonia.App
+   ```
+
+### Running Tests
+The project includes unit tests for Models, ViewModels, and Converters using xUnit and FluentAssertions.
+
+To run the tests:
+1. Navigate to the project root directory.
+2. Run the following command:
+   ```bash
+   dotnet test
    ```
 
 ## Controls
