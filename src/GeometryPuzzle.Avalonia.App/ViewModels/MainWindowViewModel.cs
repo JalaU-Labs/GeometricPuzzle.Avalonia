@@ -10,6 +10,8 @@ namespace GeometryPuzzle.Avalonia.App.ViewModels;
 /// </summary>
 public sealed class MainWindowViewModel : ViewModelBase
 {
+    public string Title => "Geometric Puzzle";
+    
     private readonly Random _random = new();
 
     public ObservableCollection<PuzzlePiece> Pieces { get; } = new();
