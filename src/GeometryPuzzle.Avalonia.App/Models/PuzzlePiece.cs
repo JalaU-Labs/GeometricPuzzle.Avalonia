@@ -12,7 +12,7 @@ public sealed class PuzzlePiece
 
     public double Size { get; init; } = 50;
 
-    public IBrush Color { get; init; }
+    public required IBrush Color { get; init; }
 
     public bool IsFixed { get; set; }
     public bool IsSelected { get; set; }

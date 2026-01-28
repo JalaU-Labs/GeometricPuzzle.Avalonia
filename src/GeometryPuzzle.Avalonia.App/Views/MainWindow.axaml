@@ -47,6 +47,7 @@
                              StrokeThickness="{Binding IsSelected, Converter={StaticResource BoolToStrokeConverter}}"
                              Canvas.Left="{Binding X}"
                              Canvas.Top="{Binding Y}" />
+
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
