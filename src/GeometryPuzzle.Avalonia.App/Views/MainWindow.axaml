@@ -1,21 +1,55 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:GeometryPuzzle.Avalonia.App.ViewModels"
-        mc:Ignorable="d"
+        xmlns:models="clr-namespace:GeometryPuzzle.Avalonia.App.Models"
         x:Class="GeometryPuzzle.Avalonia.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
         Width="800"
-        Height="600"
-        Title="{Binding Title}">
+        Height="600">
 
-    <Grid>
-        <TextBlock
-            Text="Geometric Puzzle"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            FontSize="24"/>
-    </Grid>
+    <Canvas Background="#1E1E1E">
 
+        <!-- Containers -->
+        <ItemsControl ItemsSource="{Binding Containers}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:ShapeContainer">
+                    <Border Width="{Binding Width}"
+                            Height="{Binding Height}"
+                            BorderThickness="3"
+                            BorderBrush="White"
+                            Canvas.Left="{Binding X}"
+                            Canvas.Top="{Binding Y}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Puzzle Pieces -->
+        <ItemsControl ItemsSource="{Binding Pieces}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:PuzzlePiece">
+                    <Ellipse Width="{Binding Size}"
+                             Height="{Binding Size}"
+                             Fill="{Binding Color}"
+                             Stroke="Yellow"
+                             StrokeThickness="{Binding IsSelected, Converter={StaticResource BoolToStrokeConverter}}"
+                             Canvas.Left="{Binding X}"
+                             Canvas.Top="{Binding Y}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </Canvas>
 </Window>

@@ -1,42 +1,19 @@
-using System;
 using GeometryPuzzle.Avalonia.App.Enums;
+using Avalonia.Media;
 
 namespace GeometryPuzzle.Avalonia.App.Models;
 
-/// <summary>
-/// Represents a geometric piece within the puzzle.
-/// This class is UI-agnostic and contains only domain state.
-/// </summary>
 public sealed class PuzzlePiece
 {
-    public Guid Id { get; } = Guid.NewGuid();
+    public ShapeType ShapeType { get; init; }
 
-    public ShapeType Shape { get; }
+    public double X { get; set; }
+    public double Y { get; set; }
 
-    public double X { get; private set; }
+    public double Size { get; init; } = 50;
 
-    public double Y { get; private set; }
+    public IBrush Color { get; init; }
 
-    public bool IsFixed { get; private set; }
-
-    public PuzzlePiece(ShapeType shape, double initialX, double initialY)
-    {
-        Shape = shape;
-        X = initialX;
-        Y = initialY;
-    }
-
-    public void Move(double deltaX, double deltaY)
-    {
-        if (IsFixed)
-            return;
-
-        X += deltaX;
-        Y += deltaY;
-    }
-
-    public void Fix()
-    {
-        IsFixed = true;
-    }
+    public bool IsFixed { get; set; }
+    public bool IsSelected { get; set; }
 }

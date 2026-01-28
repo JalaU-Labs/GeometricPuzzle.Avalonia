@@ -1,69 +1,44 @@
-using GeometryPuzzle.Avalonia.App.Enums;
-using GeometryPuzzle.Avalonia.App.Models;
 using System;
 using System.Collections.ObjectModel;
+using Avalonia.Media;
+using GeometryPuzzle.Avalonia.App.Enums;
+using GeometryPuzzle.Avalonia.App.Models;
 
 namespace GeometryPuzzle.Avalonia.App.ViewModels;
 
-/// <summary>
-/// Main ViewModel controlling the puzzle game state.
-/// </summary>
 public sealed class MainWindowViewModel : ViewModelBase
 {
     public string Title => "Geometric Puzzle";
-    
-    private readonly Random _random = new();
 
     public ObservableCollection<PuzzlePiece> Pieces { get; } = new();
-
-    private PuzzlePiece? _selectedPiece;
-    public PuzzlePiece? SelectedPiece
-    {
-        get => _selectedPiece;
-        private set
-        {
-            _selectedPiece = value;
-            OnPropertyChanged();
-        }
-    }
+    public ObservableCollection<ShapeContainer> Containers { get; } = new();
 
     public MainWindowViewModel()
     {
-        GenerateRandomPieces();
-        SelectFirstPiece();
+        InitializeContainers();
+        InitializePieces();
     }
 
-    private void GenerateRandomPieces()
+    private void InitializeContainers()
     {
-        const int totalPieces = 10;
+        Containers.Add(new ShapeContainer { ShapeType = ShapeType.Circle, X = 50, Y = 50 });
+        Containers.Add(new ShapeContainer { ShapeType = ShapeType.Square, X = 250, Y = 50 });
+        Containers.Add(new ShapeContainer { ShapeType = ShapeType.Triangle, X = 450, Y = 50 });
+    }
 
-        for (int i = 0; i < totalPieces; i++)
+    private void InitializePieces()
+    {
+        var random = new Random();
+
+        for (int i = 0; i < 10; i++)
         {
-            var shape = (ShapeType)_random.Next(0, 3);
-
-            var x = _random.Next(50, 600);
-            var y = _random.Next(50, 400);
-
-            Pieces.Add(new PuzzlePiece(shape, x, y));
+            Pieces.Add(new PuzzlePiece
+            {
+                ShapeType = (ShapeType)(i % 3),
+                X = random.Next(50, 600),
+                Y = random.Next(250, 450),
+                Color = Brushes.CornflowerBlue
+            });
         }
-    }
-
-    private void SelectFirstPiece()
-    {
-        if (Pieces.Count > 0)
-        {
-            SelectedPiece = Pieces[0];
-        }
-    }
-
-    public void SelectNextPiece()
-    {
-        if (Pieces.Count == 0 || SelectedPiece is null)
-            return;
-
-        var currentIndex = Pieces.IndexOf(SelectedPiece);
-        var nextIndex = (currentIndex + 1) % Pieces.Count;
-
-        SelectedPiece = Pieces[nextIndex];
     }
 }
