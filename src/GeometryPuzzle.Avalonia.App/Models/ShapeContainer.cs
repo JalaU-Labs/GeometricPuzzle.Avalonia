@@ -2,7 +2,7 @@ using GeometryPuzzle.Avalonia.App.Enums;
 
 namespace GeometryPuzzle.Avalonia.App.Models;
 
-public sealed class ShapeContainer
+public sealed class ShapeContainer : ObservableObject
 {
     public ShapeType ShapeType { get; init; }
 

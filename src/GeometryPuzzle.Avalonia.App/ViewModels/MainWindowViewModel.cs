@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Avalonia.Media;
 using GeometryPuzzle.Avalonia.App.Enums;
 using GeometryPuzzle.Avalonia.App.Models;
@@ -10,8 +11,7 @@ public sealed class MainWindowViewModel : ViewModelBase
 {
     public string Title => "Geometric Puzzle";
     
-    private int selectedPieceIndex = 0;
-    private const double MoveStep = 10;
+    private int _selectedPieceIndex;
 
     public ObservableCollection<PuzzlePiece> Pieces { get; } = new();
     public ObservableCollection<ShapeContainer> Containers { get; } = new();
@@ -21,11 +21,23 @@ public sealed class MainWindowViewModel : ViewModelBase
     {
         InitializeContainers();
         InitializePieces();
+        SelectFirstAvailablePiece();
+    }
+
+    private void SelectFirstAvailablePiece()
+    {
         if (Pieces.Count > 0)
         {
-            Pieces[0].IsSelected = true;
+             _selectedPieceIndex = 0;
+             if (Pieces[_selectedPieceIndex].IsFixed)
+             {
+                 SelectNextPiece();
+             }
+             else
+             {
+                 Pieces[_selectedPieceIndex].IsSelected = true;
+             }
         }
-
     }
 
     private void InitializeContainers()
@@ -38,39 +50,87 @@ public sealed class MainWindowViewModel : ViewModelBase
     private void InitializePieces()
     {
         var random = new Random();
-
         for (int i = 0; i < 10; i++)
         {
             Pieces.Add(new PuzzlePiece
             {
-                ShapeType = (ShapeType)(i % 3),
-                X = random.Next(50, 600),
-                Y = random.Next(250, 450),
+                ShapeType = (ShapeType)random.Next(0, 3),
+                X = random.Next(50, 700),
+                Y = random.Next(250, 500),
                 Color = Brushes.CornflowerBlue
             });
         }
     }
+
     
     public void SelectNextPiece()
     {
-        if (Pieces.Count == 0)
+        if (Pieces.Count == 0 || Pieces.All(p => p.IsFixed))
             return;
 
-        Pieces[selectedPieceIndex].IsSelected = false;
+        Pieces[_selectedPieceIndex].IsSelected = false;
 
-        selectedPieceIndex = (selectedPieceIndex + 1) % Pieces.Count;
+        do
+        {
+            _selectedPieceIndex = (_selectedPieceIndex + 1) % Pieces.Count;
+        } while (Pieces[_selectedPieceIndex].IsFixed);
 
-        Pieces[selectedPieceIndex].IsSelected = true;
+        Pieces[_selectedPieceIndex].IsSelected = true;
+    }
+
+    public void SelectPiece(PuzzlePiece piece)
+    {
+        if (piece.IsFixed) return;
+
+        var index = Pieces.IndexOf(piece);
+        if (index >= 0 && index != _selectedPieceIndex)
+        {
+            Pieces[_selectedPieceIndex].IsSelected = false;
+            _selectedPieceIndex = index;
+            Pieces[_selectedPieceIndex].IsSelected = true;
+        }
     }
     
     public void MoveSelectedPiece(double deltaX, double deltaY)
     {
-        var piece = Pieces[selectedPieceIndex];
+        if (_selectedPieceIndex < 0 || _selectedPieceIndex >= Pieces.Count) return;
+        
+        var piece = Pieces[_selectedPieceIndex];
 
         if (piece.IsFixed)
             return;
 
         piece.X += deltaX;
         piece.Y += deltaY;
+    }
+
+    public void TryDropPiece()
+    {
+        if (_selectedPieceIndex < 0 || _selectedPieceIndex >= Pieces.Count) return;
+
+        var piece = Pieces[_selectedPieceIndex];
+        if (piece.IsFixed) return;
+
+        var container = Containers.FirstOrDefault(c => c.ShapeType == piece.ShapeType);
+        if (container != null)
+        {
+            // Check if piece is roughly inside the container
+            double pieceCenterX = piece.X + piece.Size / 2;
+            double pieceCenterY = piece.Y + piece.Size / 2;
+
+            if (pieceCenterX >= container.X && pieceCenterX <= container.X + container.Width &&
+                pieceCenterY >= container.Y && pieceCenterY <= container.Y + container.Height)
+            {
+                piece.IsFixed = true;
+                piece.Color = Brushes.Green; // Indicate success
+                piece.IsSelected = false;
+                
+                // Snap to center of container (optional but looks better)
+                piece.X = container.X + (container.Width - piece.Size) / 2;
+                piece.Y = container.Y + (container.Height - piece.Size) / 2;
+
+                SelectNextPiece();
+            }
+        }
     }
 }

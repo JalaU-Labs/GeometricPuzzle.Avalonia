@@ -5,38 +5,42 @@ namespace GeometryPuzzle.Avalonia.App.Models;
 
 public sealed class PuzzlePiece : ObservableObject
 {
-    private double x;
-    private double y;
-    private bool isSelected;
-    private bool isFixed;
-
     public ShapeType ShapeType { get; init; }
 
+    private double _x;
     public double X
     {
-        get => x;
-        set => Set(ref x, value);
+        get => _x;
+        set => Set(ref _x, value);
     }
 
+    private double _y;
     public double Y
     {
-        get => y;
-        set => Set(ref y, value);
+        get => _y;
+        set => Set(ref _y, value);
     }
 
     public double Size { get; init; } = 50;
 
-    public required IBrush Color { get; init; }
-
-    public bool IsFixed
+    private IBrush _color = Brushes.CornflowerBlue;
+    public IBrush Color
     {
-        get => isFixed;
-        set => Set(ref isFixed, value);
+        get => _color;
+        set => Set(ref _color, value);
     }
 
+    private bool _isSelected;
     public bool IsSelected
     {
-        get => isSelected;
-        set => Set(ref isSelected, value);
+        get => _isSelected;
+        set => Set(ref _isSelected, value);
+    }
+
+    private bool _isFixed;
+    public bool IsFixed
+    {
+        get => _isFixed;
+        set => Set(ref _isFixed, value);
     }
 }

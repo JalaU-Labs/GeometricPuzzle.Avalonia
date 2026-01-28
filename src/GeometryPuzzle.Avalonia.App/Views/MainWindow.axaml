@@ -1,60 +1,22 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="clr-namespace:GeometryPuzzle.Avalonia.App.ViewModels"
-        xmlns:models="clr-namespace:GeometryPuzzle.Avalonia.App.Models"
         x:Class="GeometryPuzzle.Avalonia.App.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Title="{Binding Title}"
+        Title="Geometric Puzzle"
         Width="800"
         Height="600"
         Focusable="True"
         KeyDown="OnKeyDown">
 
     <Grid>
-        <Canvas Background="#1E1E1E">
-
-            <!-- CONTENEDORES -->
-            <ItemsControl ItemsSource="{Binding Containers}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <Canvas />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="models:ShapeContainer">
-                        <Border Width="{Binding Width}"
-                                Height="{Binding Height}"
-                                Background="#222222"
-                                BorderThickness="3"
-                                BorderBrush="White"
-                                Canvas.Left="{Binding X}"
-                                Canvas.Top="{Binding Y}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <!-- PIEZAS -->
-            <ItemsControl ItemsSource="{Binding Pieces}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <Canvas />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="models:PuzzlePiece">
-                        <Ellipse Width="{Binding Size}"
-                                 Height="{Binding Size}"
-                                 Fill="{Binding Color}"
-                                 Stroke="Yellow"
-                                 StrokeThickness="{Binding IsSelected, Converter={StaticResource BoolToStrokeConverter}}"
-                                 Canvas.Left="{Binding X}"
-                                 Canvas.Top="{Binding Y}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-        </Canvas>
+        <Canvas x:Name="GameCanvas"
+                Background="White"/>
+        <TextBlock x:Name="GameOverText"
+                   Text="YOU WON!"
+                   FontSize="40"
+                   FontWeight="Bold"
+                   Foreground="LimeGreen"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   IsVisible="False"/>
     </Grid>
 </Window>
